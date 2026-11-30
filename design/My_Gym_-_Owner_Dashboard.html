@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Gym Owner Dashboard</title>
+<!-- Tailwind CSS v3 with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Barlow Condensed & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              gold: '#d8a24f',
+              'gold-hover': '#c79342',
+              dark: '#0a0f14',
+              surface: '#111822',
+              'surface-card': '#161f2b',
+              'surface-input': '#0d131a',
+              border: '#1e293b',
+              green: '#22c55e',
+            }
+          },
+          fontFamily: {
+            condensed: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Diagonal Striped Patterns and Upload Controls -->
+<style data-purpose="custom-decorations">
+    /* Subtle diagonal stripe overlay for Net after all costs card */
+    .bg-striped-gold {
+      background-color: #d8a24f;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(0, 0, 0, 0.08),
+        rgba(0, 0, 0, 0.08) 12px,
+        rgba(0, 0, 0, 0.16) 12px,
+        rgba(0, 0, 0, 0.16) 24px
+      );
+    }
+
+    /* Style file input button look */
+    input[type="file"]::file-selector-button {
+      background-color: #273444;
+      color: #e2e8f0;
+      border: none;
+      padding: 4px 10px;
+      margin-right: 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    input[type="file"]::file-selector-button:hover {
+      background-color: #334155;
+    }
+  </style>
+</head>
+<body class="bg-[#0a0f14] text-slate-100 font-sans antialiased min-h-screen pb-12 selection:bg-brand-gold selection:text-black">
+<!-- Container mimicking standard mobile viewport constraint -->
+<div class="max-w-[420px] mx-auto px-3.5 py-4 flex flex-col gap-4">
+<!-- BEGIN: MainHeader -->
+<header class="flex items-center justify-between pt-1 pb-1">
+<div class="flex items-center gap-3">
+<!-- Monogram Avatar -->
+<div class="w-11 h-11 rounded-full border border-brand-gold/70 flex items-center justify-center font-bold font-condensed tracking-wider text-brand-gold text-lg bg-brand-surface" data-purpose="avatar">
+          MG
+        </div>
+<!-- Title and Subtitle -->
+<div>
+<h1 class="text-xl font-extrabold uppercase font-condensed tracking-wider text-white leading-tight">My Gym</h1>
+<p class="text-xs text-slate-400 font-medium">Gym owner dashboard</p>
+</div>
+</div>
+<!-- Date Badge -->
+<div class="px-3 py-1 rounded-md bg-[#161f2b] border border-slate-700/60 text-brand-gold text-xs font-semibold tracking-wide shadow-sm" data-purpose="date-badge">
+        Mon, 30 Nov
+      </div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: NavigationTabs -->
+<nav class="grid grid-cols-4 bg-[#141b24] p-1.5 rounded-xl gap-1 text-center border border-slate-800/80">
+<!-- Tab: Overview (Active) -->
+<button class="flex flex-col items-center justify-center py-2 px-1 rounded-lg bg-brand-gold text-slate-950 font-semibold shadow-sm transition-all" type="button">
+<!-- Layout Grid Icon -->
+<svg class="w-4 h-4 mb-1 stroke-current" fill="none" stroke-width="2.5" viewbox="0 0 24 24">
+<rect height="7" rx="1.5" width="7" x="3" y="3"></rect>
+<rect height="7" rx="1.5" width="7" x="14" y="3"></rect>
+<rect height="7" rx="1.5" width="7" x="14" y="14"></rect>
+<rect height="7" rx="1.5" width="7" x="3" y="14"></rect>
+</svg>
+<span class="text-[11px] leading-none tracking-tight">Overview</span>
+</button>
+<!-- Tab: Members -->
+<button class="flex flex-col items-center justify-center py-2 px-1 rounded-lg text-slate-400 hover:text-slate-200 transition-colors" type="button">
+<!-- Users Icon -->
+<svg class="w-4 h-4 mb-1 stroke-current" fill="none" stroke-width="2" viewbox="0 0 24 24">
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+</svg>
+<span class="text-[11px] leading-none tracking-tight">Members</span>
+</button>
+<!-- Tab: Staff -->
+<button class="flex flex-col items-center justify-center py-2 px-1 rounded-lg text-slate-400 hover:text-slate-200 transition-colors" type="button">
+<!-- Briefcase Icon -->
+<svg class="w-4 h-4 mb-1 stroke-current" fill="none" stroke-width="2" viewbox="0 0 24 24">
+<rect height="14" rx="2" ry="2" width="20" x="2" y="7"></rect>
+<path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+</svg>
+<span class="text-[11px] leading-none tracking-tight">Staff</span>
+</button>
+<!-- Tab: Feedback -->
+<button class="flex flex-col items-center justify-center py-2 px-1 rounded-lg text-slate-400 hover:text-slate-200 transition-colors" type="button">
+<!-- Message Icon -->
+<svg class="w-4 h-4 mb-1 stroke-current" fill="none" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+</svg>
+<span class="text-[11px] leading-none tracking-tight">Feedback</span>
+</button>
+</nav>
+<!-- END: NavigationTabs -->
+<!-- BEGIN: PrimaryNetCard -->
+<section class="rounded-xl p-4 bg-striped-gold text-slate-950 shadow-md relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-xs font-semibold text-slate-900/80 mb-1">Net after all costs</p>
+<h2 class="text-4xl font-extrabold tracking-tight font-sans text-slate-950">₹0</h2>
+</div>
+</section>
+<!-- END: PrimaryNetCard -->
+<!-- BEGIN: MetricsGrid -->
+<section class="grid grid-cols-2 gap-2.5">
+<!-- Card: Fees collected -->
+<div class="bg-brand-surface-card border border-slate-800/80 rounded-xl p-3 flex flex-col justify-between">
+<span class="text-[11px] text-slate-400 font-medium leading-none mb-2">Fees collected</span>
+<span class="text-2xl font-bold text-white tracking-tight">₹0</span>
+</div>
+<!-- Card: Fees pending -->
+<div class="bg-brand-surface-card border border-slate-800/80 rounded-xl p-3 flex flex-col justify-between">
+<span class="text-[11px] text-slate-400 font-medium leading-none mb-2">Fees pending</span>
+<span class="text-2xl font-bold text-white tracking-tight">₹0</span>
+</div>
+<!-- Card: Salary bill -->
+<div class="bg-brand-surface-card border border-slate-800/80 rounded-xl p-3 flex flex-col justify-between">
+<span class="text-[11px] text-slate-400 font-medium leading-none mb-2">Salary bill</span>
+<span class="text-2xl font-bold text-white tracking-tight">₹0</span>
+</div>
+<!-- Card: Collected minus salaries -->
+<div class="bg-brand-surface-card border border-slate-800/80 rounded-xl p-3 flex flex-col justify-between">
+<span class="text-[11px] text-slate-400 font-medium leading-none mb-2">Collected minus salaries</span>
+<span class="text-2xl font-bold text-brand-green tracking-tight">₹0</span>
+</div>
+<!-- Card: Other expenses -->
+<div class="bg-brand-surface-card border border-slate-800/80 rounded-xl p-3 flex flex-col justify-between">
+<span class="text-[11px] text-slate-400 font-medium leading-none mb-2">Other expenses</span>
+<span class="text-2xl font-bold text-white tracking-tight">₹0</span>
+</div>
+<!-- Card: Checked in today -->
+<div class="bg-brand-surface-card border border-slate-800/80 rounded-xl p-3 flex flex-col justify-between">
+<span class="text-[11px] text-slate-400 font-medium leading-none mb-2">Checked in today</span>
+<span class="text-2xl font-bold text-white tracking-tight">0</span>
+</div>
+<!-- Full Width Card: Active members -->
+<div class="col-span-2 bg-brand-surface-card border border-slate-800/80 rounded-xl p-3">
+<span class="text-[11px] text-slate-400 font-medium leading-none mb-2 block">Active members</span>
+<span class="text-2xl font-bold text-white tracking-tight">0</span>
+</div>
+</section>
+<!-- END: MetricsGrid -->
+<!-- BEGIN: CycleStatusSection -->
+<section class="bg-brand-surface-card border border-slate-800/80 rounded-xl p-4 flex flex-col gap-4">
+<h3 class="font-condensed font-extrabold uppercase text-base tracking-wider text-slate-100">Where this cycle stands</h3>
+<!-- Member Fees Progress -->
+<div class="space-y-1.5">
+<div class="text-xs text-slate-300 font-medium">Member fees</div>
+<div class="w-full bg-[#0d141e] h-2 rounded-full overflow-hidden">
+<div class="bg-brand-gold h-full rounded-full" style="width: 0%"></div>
+</div>
+<div class="flex justify-between items-center text-xs text-slate-400 pt-0.5">
+<span>Collected ₹0</span>
+<span>Pending ₹0</span>
+</div>
+</div>
+<!-- Staff Salaries Progress -->
+<div class="space-y-1.5">
+<div class="text-xs text-slate-300 font-medium">Staff salaries</div>
+<div class="w-full bg-[#0d141e] h-2 rounded-full overflow-hidden">
+<div class="bg-brand-gold h-full rounded-full" style="width: 0%"></div>
+</div>
+<div class="flex justify-between items-center text-xs text-slate-400 pt-0.5">
+<span>Paid ₹0</span>
+<span>To pay ₹0</span>
+</div>
+</div>
+<!-- Ratings and Complaints Counts -->
+<div class="flex justify-between items-center text-xs pt-1 border-t border-slate-800/60 text-slate-400">
+<div>Average rating <span class="text-slate-200 font-semibold ml-1">- / 5</span></div>
+<div>Open complaints <span class="text-slate-200 font-semibold ml-1">0</span></div>
+</div>
+</section>
+<!-- END: CycleStatusSection -->
+<!-- BEGIN: NeedsAttentionSection -->
+<section class="bg-brand-surface-card border border-slate-800/80 rounded-xl p-4">
+<h3 class="font-condensed font-extrabold uppercase text-base tracking-wider text-slate-100 mb-2">Needs Attention</h3>
+<p class="text-xs leading-relaxed text-slate-400">
+        Nothing here yet. Add your first member in the Members tab.
+      </p>
+</section>
+<!-- END: NeedsAttentionSection -->
+<!-- BEGIN: CycleActionSection -->
+<section class="space-y-2 pt-1">
+<button class="w-full py-3 px-4 rounded-xl bg-brand-gold hover:bg-brand-gold-hover text-slate-950 font-condensed font-extrabold text-base tracking-wider uppercase transition-colors shadow-sm" type="button">
+        Start New Cycle
+      </button>
+<p class="text-[11px] text-slate-400 leading-snug px-0.5">
+        A new cycle marks every member fee and salary as unpaid again, except quarterly and yearly members who are still covered by what they paid. Other expenses start again from zero.
+      </p>
+</section>
+<!-- END: CycleActionSection -->
+<!-- BEGIN: GymSetupSection -->
+<section class="bg-brand-surface-card border border-slate-800/80 rounded-xl p-4 flex flex-col gap-3.5">
+<div>
+<h3 class="font-condensed font-extrabold uppercase text-base tracking-wider text-slate-100">Gym Setup</h3>
+<p class="text-xs text-slate-400 leading-relaxed mt-1">
+          Your gym name, logo and links. They show in the app header and on the Feedback tab.
+        </p>
+</div>
+<form class="space-y-3" data-purpose="gym-setup-form" onsubmit="event.preventDefault()">
+<!-- Gym Name -->
+<div>
+<label class="block text-[11px] text-slate-400 mb-1 font-medium">Gym name</label>
+<input class="w-full bg-brand-surface-input border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-brand-gold" type="text" value="My Gym"/>
+</div>
+<!-- Google Review Link -->
+<div>
+<label class="block text-[11px] text-slate-400 mb-1 font-medium">Google review link</label>
+<input class="w-full bg-brand-surface-input border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-brand-gold" placeholder="Google review link (https://...)" type="text"/>
+</div>
+<!-- Social / Owner 2-column fields -->
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block text-[11px] text-slate-400 mb-1 font-medium">Gym Instagram</label>
+<input class="w-full bg-brand-surface-input border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-brand-gold" placeholder="Gym Instagram" type="text"/>
+</div>
+<div>
+<label class="block text-[11px] text-slate-400 mb-1 font-medium truncate">Owner or trainer name</label>
+<input class="w-full bg-brand-surface-input border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-brand-gold" placeholder="Owner or trainer name" type="text"/>
+</div>
+</div>
+<!-- Instagram / Phone 2-column fields -->
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block text-[11px] text-slate-400 mb-1 font-medium">Their Instagram</label>
+<input class="w-full bg-brand-surface-input border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-brand-gold" placeholder="Their Instagram" type="text"/>
+</div>
+<div>
+<label class="block text-[11px] text-slate-400 mb-1 font-medium">Their phone number</label>
+<input class="w-full bg-brand-surface-input border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-brand-gold" placeholder="Their phone number" type="tel"/>
+</div>
+</div>
+<!-- Save Button -->
+<button class="w-full py-2.5 mt-1 rounded-lg bg-brand-gold hover:bg-brand-gold-hover text-slate-950 font-condensed font-extrabold text-sm tracking-wider uppercase transition-colors" type="submit">
+          Save Gym Details
+        </button>
+<!-- File Uploads -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<div>
+<label class="block text-[11px] text-slate-400 mb-1 font-medium">Logo</label>
+<input class="w-full bg-brand-surface-input border border-slate-800 rounded-lg p-1.5 text-[11px] text-slate-400" type="file"/>
+</div>
+<div>
+<label class="block text-[11px] text-slate-400 mb-1 font-medium truncate">Review QR code</label>
+<input class="w-full bg-brand-surface-input border border-slate-800 rounded-lg p-1.5 text-[11px] text-slate-400" type="file"/>
+</div>
+</div>
+</form>
+</section>
+<!-- END: GymSetupSection -->
+<!-- BEGIN: DataSafetySection -->
+<section class="bg-brand-surface-card border border-slate-800/80 rounded-xl p-4 flex flex-col gap-3">
+<div>
+<h3 class="font-condensed font-extrabold uppercase text-base tracking-wider text-slate-100">Data Safety</h3>
+<p class="text-xs text-slate-400 leading-relaxed mt-1">
+          Your records stay on this phone and are never removed by an app update. Only you can delete them. Keep a backup so you can restore them on a new phone.
+        </p>
+</div>
+<!-- Backup Action Buttons -->
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2.5 px-3 rounded-lg bg-brand-gold hover:bg-brand-gold-hover text-slate-950 font-condensed font-extrabold text-xs tracking-wider uppercase text-center leading-tight" type="button">
+          Copy Backup
+        </button>
+<button class="py-2.5 px-3 rounded-lg bg-brand-gold hover:bg-brand-gold-hover text-slate-950 font-condensed font-extrabold text-xs tracking-wider uppercase text-center leading-tight" type="button">
+          Download Backup
+        </button>
+</div>
+<!-- Restore Textarea -->
+<div class="space-y-2">
+<textarea class="w-full bg-brand-surface-input border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-brand-gold resize-none" placeholder="To restore, paste your backup text here" rows="3"></textarea>
+<button class="w-full py-2.5 rounded-lg bg-brand-gold hover:bg-brand-gold-hover text-slate-950 font-condensed font-extrabold text-sm tracking-wider uppercase" type="button">
+          Restore From Backup
+        </button>
+</div>
+<!-- Danger Action & Status -->
+<div class="text-center pt-2 pb-1 space-y-2">
+<button class="text-xs font-semibold text-rose-500 hover:text-rose-400 transition-colors" type="button">
+          Erase all data
+        </button>
+<div class="text-left text-[11px] text-slate-500">
+          No backup made yet.
+        </div>
+</div>
+</section>
+<!-- END: DataSafetySection -->
+<!-- BEGIN: FooterNote -->
+<footer class="pt-2 pb-4 text-center space-y-3">
+<p class="text-[11px] text-slate-400 leading-relaxed max-w-xs mx-auto">
+        Your records are saved on this phone and stay until you delete them. Updating the app does not remove them.
+      </p>
+<!-- Netlify Badge -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#111923] border border-slate-800 text-[11px] font-medium text-slate-300">
+<svg class="w-3.5 h-3.5 text-teal-400 fill-current" viewbox="0 0 24 24">
+<path d="M6.49 10.43c.12-.13.3-.2.48-.2h3.58l.78-4.48a.65.65 0 0 1 1.25-.13l1.83 4.61h4.08c.3 0 .56.2.63.49.07.29-.07.59-.33.72l-3.3 1.65 1.5 5.09c.09.31-.05.64-.32.78a.64.64 0 0 1-.76-.08L12 15.35l-3.6 3.53a.647.647 0 0 1-.95-.14.65.65 0 0 1-.13-.56l1.5-5.09-3.3-1.65a.65.65 0 0 1-.33-.72c.07-.29.33-.49.63-.49l.67-.8z"></path>
+</svg>
+<span>Powered by <strong class="text-white font-semibold">Netlify</strong></span>
+</div>
+</footer>
+<!-- END: FooterNote -->
+</div>
+</body></html>

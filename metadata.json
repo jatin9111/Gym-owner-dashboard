@@ -1,0 +1,6 @@
+{
+  "name": "My Gym — Owner Dashboard",
+  "description": "Gym owner dashboard for tracking membership fees, staff salaries, expenses, daily check-ins, and member feedback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

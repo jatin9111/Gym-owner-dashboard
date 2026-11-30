@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-gold: #d8a24f;
+  --color-brand-gold-hover: #c79342;
+  --color-brand-dark: #0a0f14;
+  --color-brand-surface: #111822;
+  --color-brand-surface-card: #161f2b;
+  --color-brand-surface-input: #0d131a;
+  --color-brand-border: #1e293b;
+  --color-brand-green: #22c55e;
+
+  --font-condensed: "Barlow Condensed", sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0a0f14;
+    color: #f1f5f9;
+  }
+
+  /* Tabular numerals for financial metrics and counters */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle diagonal stripe overlay for Net after all costs hero card */
+.bg-striped-gold {
+  background-color: #d8a24f;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(0, 0, 0, 0.08),
+    rgba(0, 0, 0, 0.08) 12px,
+    rgba(0, 0, 0, 0.16) 12px,
+    rgba(0, 0, 0, 0.16) 24px
+  );
+}
+
+/* File input button styling matching dark surface palette */
+input[type="file"]::file-selector-button {
+  background-color: #273444;
+  color: #e2e8f0;
+  border: none;
+  padding: 5px 10px;
+  margin-right: 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background-color: #334155;
+}
